@@ -48,4 +48,6 @@ flowchart LR
 - [Glossary](../CONTEXT.md)
 - [Changelog](../CHANGELOG.md)
 - [Catalog reference](ai-catalog.md)
+- [Cutover from azr-infra](cutover-from-azr-infra.md)
 - [ADR 0021 — Skills CLI published pack](../context/adr/0021-skills-cli-published-pack.md)
+- [ADR 0022 — Extract catalog from azr-infra](../context/adr/0022-extract-catalog-from-azr-infra.md)

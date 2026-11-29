@@ -35,3 +35,7 @@ _Avoid_: Treating vendored upstream skills as house-owned
 **Hybrid (Matt + Superpowers)**:
 Pack composition from ADR 0021 (was 0020): Matt owns orchestration / domain / `code-review`; Superpowers owns TDD and debug. No plugins; caveman stays always-on via Rules install. Target harness for now: **Cursor only**.
 _Avoid_: Full Matt execution stack, full Superpowers plugin hooks, Claude Code as a current install target
+
+**Catalog extract**:
+Move of the agent catalog out of `azr-infra` into this repository ([ADR 0022](context/adr/0022-extract-catalog-from-azr-infra.md)). Infra keeps a docs pointer only after cutover.
+_Avoid_: Duplicate in-tree `ai/` on azr-infra, submodule as long-term home
