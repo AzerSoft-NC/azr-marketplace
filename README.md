@@ -32,7 +32,8 @@ Retired: `ai/install-skills.sh` (exits with migration help).
 ## Documentation
 
 - [Catalog reference](docs/ai-catalog.md)
+- [Cutover from azr-infra](docs/cutover-from-azr-infra.md) — retire in-tree `ai/`
 - [Architecture](docs/architecture.md)
 - [Glossary](CONTEXT.md)
 - [Changelog](CHANGELOG.md)
-- ADRs under [`context/adr/`](context/adr/)
+- ADRs under [`context/adr/`](context/adr/) ([0021](context/adr/0021-skills-cli-published-pack.md), [0022](context/adr/0022-extract-catalog-from-azr-infra.md))

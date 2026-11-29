@@ -13,6 +13,7 @@ and this project follows [Semantic Versioning](https://semver.org/).
 - Repo scaffolding: glossary, architecture hub, changelog, `.gitignore`
 - [ADR 0021](context/adr/0021-skills-cli-published-pack.md) — Skills CLI consumer + committed Published pack under `skills/`
 - Publisher `ai/sync-vendors.sh`, consumer `ai/install-rules.sh`, flat pack `skills/` (41 skills)
+- [ADR 0022](context/adr/0022-extract-catalog-from-azr-infra.md) + [cutover procedure](docs/cutover-from-azr-infra.md) (retire infra in-tree `ai/`)
 
 ### Changed
 
