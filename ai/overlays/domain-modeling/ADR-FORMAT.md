@@ -4,44 +4,54 @@ ADRs live in `context/adr/` and use sequential numbering: `0001-slug.md`, `0002-
 
 Create the `context/adr/` directory lazily — only when the first ADR is needed. Prefer `context/adr/`; if the project already uses legacy `docs/adr/`, keep writing there.
 
+## Keep ADRs light
+
+ADRs are decision notes, not design docs. Match short accepted ADRs in the repo (style reference: [ADR 0022](../../../context/adr/0022-extract-catalog-from-azr-infra.md)): one lead paragraph, then only short sections that earn their place.
+
+- Prefer roughly one screen of reading. Cut filler.
+- No default Status / Context / Decision / Consequences skeleton.
+- Lists beat prose when listing reasons or rejects.
+- Do not invent heading taxonomies. When a section is needed, use a plain name: **Why**, **Rejected**, or one concrete shape section (e.g. **Cutover shape**).
+
 ## Template
 
 ```md
-# {Short title of the decision}
+# ADR NNNN — {Short title}
 
 {1-3 sentences: what's the context, what did we decide, and why.}
 ```
 
-That's it. An ADR can be a single paragraph. The value is in recording *that* a decision was made and *why* — not in filling out sections.
+That's the minimum. An ADR can be a single paragraph. The value is recording *that* a decision was made and *why* — not filling out sections.
 
 ## Optional sections
 
-Only include these when they add genuine value. Most ADRs won't need them.
+Only when they add information the lead does not already say:
 
-- **Considered Options** — only when the rejected alternatives are worth remembering
-- **Consequences** — only when non-obvious downstream effects need to be called out
+- **Why** — short bullets when several independent reasons matter
+- **Rejected** — only non-obvious rejects worth stopping from recurring
+- One named shape section (e.g. **Cutover shape**) — only for a concrete procedure or layout the decision implies
 
-## Superseding an ADR
+Most ADRs need none of these. Never pad with empty or restated sections.
 
-When a new decision contradicts an existing ADR, **do not edit the old ADR in place**. Archive it:
+## When a decision is obsolete
 
-1. Rename `NNNN-slug.md` → `NNNN-slug_ARCHIVED.md`
-2. Prefix the entire existing content with:
+Active `context/adr/` stays a short list of **current** decisions — not a museum of half-archived siblings.
 
-```md
-> * ⚠️ OBSOLETE
+When a new ADR contradicts or replaces an earlier one:
 
-```
+1. **Write the successor** as the next sequential number. Note briefly that it supersedes ADR-NNNN (title or path is enough).
+2. **Prefer retire (delete)** the obsolete file. Git history keeps the old text; do not leave a dead copy "just in case."
+3. **Only if** the old rationale is still useful *and* is not restated in the successor: move it to `context/adr/archive/NNNN-slug.md` (create `archive/` lazily). Do **not** leave `*_ARCHIVED.md` in the active directory.
+4. Update in-repo links that pointed at the old path.
+5. Tell the user what was retired or moved, and which ADR replaces it.
 
-Optionally continue the blockquote with `Superseded by ADR-NNNN` before the original body.
+Never edit an obsolete ADR in place to flip its meaning. Never accumulate `_ARCHIVED` clutter next to live ADRs.
 
-3. Write the new ADR as the next number in the sequence.
-
-Archived files stay in the same directory — they are excluded from active numbering scans (ignore `*_ARCHIVED.md` when finding the highest number).
+When cleaning an existing `*_ARCHIVED.md` sibling: delete it if the successor already carries the decision; otherwise move into `archive/` and drop the `_ARCHIVED` suffix.
 
 ## Numbering
 
-Scan `context/adr/` for the highest existing number and increment by one. Ignore files matching `*_ARCHIVED.md`.
+Scan top-level `context/adr/` for the highest existing number and increment by one. Ignore the `archive/` subdirectory and any leftover `*_ARCHIVED.md`.
 
 ## When to offer an ADR
 
